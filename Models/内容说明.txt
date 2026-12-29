@@ -1,0 +1,14 @@
+掌令 · PALM — 离线语音识别模型（可选）
+文件：掌令 · PALM_0.1.0_asr-model-zh.tar.gz（约 20 MB）
+用途：语音输入（手机 / 电脑）在本机离线识别所需的中文流式模型。
+来源：k2-fsa/sherpa-onnx 开源模型 sherpa-onnx-streaming-zipformer-small-ctc-zh-int8-2025-04-01（遵循其原始开源许可，详见上游仓库）。
+
+安装：
+1. 解压到电脑上掌令数据目录的 models 文件夹：
+   · macOS：~/.palm/models/
+   · Windows：%USERPROFILE%\.palm\models\
+   解压后应存在 models/ctc/sherpa-onnx-streaming-zipformer-small-ctc-zh-int8-2025-04-01/（含 model.int8.onnx、tokens.txt 等）。
+2. 重启掌令（或重启核心）；在「设置 → 语音与翻译 → 本机语音识别」显示「已就绪」即可使用语音。
+3. 未安装模型时，文字指令、确认卡等其它功能不受影响。
+
+校验：shasum -a 256 -c "掌令 · PALM_0.1.0_asr-model-zh.tar.gz.sha256"（Windows 可用 certutil -hashfile）
