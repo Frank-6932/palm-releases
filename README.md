@@ -99,7 +99,9 @@
 1. 下载 `Android/掌令 · PALM_0.1.0_android.apk`（也可在 GitHub Releases 页下载同一附件）；首次安装如系统提示「未经验证的应用」或「未知来源」，请选择允许安装（安装包为自签名，未上架应用商店）。
 2. 打开 App，点击「扫描电脑二维码添加」，扫描电脑端「连接手机」面板中的二维码即可完成配对；连接过的电脑会自动记住，下次直接点击进入；也可选择「手动输入地址与配对码」。
 3. 同一局域网内，App 内可直接使用「按住说话」与连续语音，无需 HTTPS 或 Tailscale；离开局域网远程使用时仍建议使用 Tailscale。
-4. 未安装 App 的安卓手机无需任何额外操作，按「方式一」用浏览器连接即可。
+4. **后台提醒（可选开关）**：打开 App 首页的「后台提醒」开关并允许通知后，掌令会在后台保持与电脑的本地连接（显示一条常驻通知，不经过任何云端推送）；有已关联的会话进入「等你确认」时，手机弹出带提示音的通知，点击可直接进入该会话。
+5. **应用内检查更新**：打开 App 时自动查询本仓库 Releases 最新版本，发现新版本会提示下载并安装（首次安装更新包需允许「掌令 · PALM」安装未知应用）；也可点击顶部「版本 x.x.x · 检查更新」手动检查。
+6. 未安装 App 的安卓手机无需任何额外操作，按「方式一」用浏览器连接即可。
 
 ### 外出远程（手机不在同一 WiFi 时，可选）
 
@@ -122,7 +124,7 @@
 - 桌面 App 的「模式」目前只读展示，暂不支持切换。
 - 手机语音识别在本机完成；桌面端语音用电脑麦克风。连续语音的停顿间隔默认 3 秒可调。
 - Windows 版暂不支持接管「系统终端里你自己开的」外部会话（受管会话、网页端、桌面 App 可用）；Windows 真机接管验收待有 Windows 机器后进行。
-- 安卓 App 与 Windows 版一样为 CI 自动构建，尚未在安卓真机上逐项验收；如遇问题请反馈。后台通知提醒与自动检查更新将在后续版本提供。
+- 安卓 App 与 Windows 版一样为 CI 自动构建，尚未在安卓真机上逐项验收；如遇问题请反馈。后台提醒需保持一条常驻通知并消耗少量电量；不经过任何云端推送。
 - 网页端 7 个云端站点的页面结构由各站点决定，如遇改版失效会提示；扩展只读你已登录并打开的对话标签页，不主动发起任何请求。
 - 全部数据留在本机：`~/.palm`（macOS）/ `%USERPROFILE%\.palm`（Windows）；不收集、不上传任何遥测。
 
@@ -212,7 +214,9 @@ Two ways to use the phone side: **browser only** (works on iPhone and Android, n
 1. Download `Android/掌令 · PALM_0.1.0_android.apk` (also attached to GitHub Releases). If Android warns about an untrusted / unknown source on first install, allow the installation (the APK is self-signed and not listed on any app store).
 2. Open the app, tap "扫描电脑二维码添加 / Scan computer QR", and scan the QR code from the desktop "Connect phone" panel. Connected computers are remembered and listed for one-tap access; manual address + pairing code entry is also available.
 3. On the same LAN, the app supports push-to-talk and continuous voice directly — no HTTPS or Tailscale required; for remote access outside the LAN, Tailscale is still recommended.
-4. Android phones without the app need nothing extra: use Option 1 in the browser.
+4. **Background alerts (optional toggle)**: turn on "后台提醒" on the app home screen and allow notifications; the app keeps a local connection to your computer in the background (with a low-priority persistent notification, no cloud push involved) and alerts you with sound when an associated session is waiting for confirmation — tap the notification to open that session.
+5. **In-app update check**: on launch the app checks the latest Release of this repository and offers to download and install a newer APK (the first update needs permission to install unknown apps for PALM); you can also tap the version label at the top to check manually.
+6. Android phones without the app need nothing extra: use Option 1 in the browser.
 
 ### Speech recognition model (optional, for voice input)
 
@@ -243,7 +247,7 @@ Tailscale only connects your own devices (encrypted peer-to-peer, encrypted rela
 - Claude desktop is region-restricted by Anthropic in some countries.
 - Desktop-app modes are currently read-only (switching not supported yet).
 - Windows does not yet support taking over externally launched terminal sessions (managed sessions, web agents and desktop apps work); real-device verification of Windows takeover is pending a Windows machine.
-- The Android app is built in CI like the Windows build and has not yet been verified item-by-item on a real Android device. Background notifications and in-app update checks are planned for a later version.
+- The Android app is built in CI like the Windows build and has not yet been verified item-by-item on a real Android device. Background alerts keep a low-priority persistent notification and use a small amount of battery; no cloud push is involved.
 - Web-site adapters depend on those sites' DOM; when a site changes, PALM reports it instead of pretending.
 - All data stays local in `~/.palm` (macOS) / `%USERPROFILE%\.palm` (Windows). No accounts, no cloud relay, no telemetry.
 
