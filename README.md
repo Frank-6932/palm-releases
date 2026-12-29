@@ -54,6 +54,30 @@
 - Android（可选 App，也可不安装用浏览器）：`Android/掌令 · PALM_0.1.0_android.apk`
 - 离线语音识别模型（可选，语音输入用）：`Models/掌令 · PALM_0.1.0_asr-model-zh.tar.gz`
 
+### 界面预览（真实运行截图 · 演示数据）
+
+**电脑端 · 桌面主控制台**（终端会话 + 中文确认卡，所有命令原文照登）
+
+![桌面主控制台](screenshots/desktop-console.png)
+
+**电脑端 · 设置「语音与翻译」**（全局语音快捷键、语音口令等）
+
+![设置 · 语音与翻译](screenshots/desktop-settings-voice.png)
+
+**电脑端 · 连接手机面板**（二维码配对、保持连接与手机端使用方式说明）
+
+![连接手机面板](screenshots/desktop-connect-phone.png)
+
+**电脑端 · 全局语音悬浮听写条**（不抢焦点；演示截图）
+
+![正在听](screenshots/hud-listening.png)
+
+![已送达](screenshots/hud-delivered.png)
+
+**手机端 · 首页与会话确认卡**（浏览器与安卓 App 为同一套界面）
+
+<img src="screenshots/phone-home.png" width="300" alt="手机首页"> <img src="screenshots/phone-session.png" width="300" alt="手机会话确认卡">
+
 ### 安装与首次使用
 
 **macOS（Apple Silicon）**
@@ -178,6 +202,30 @@ Installers are stored per platform in this repository (each folder includes a `.
 - Windows (x64): `Windows/掌令 · PALM_0.1.0_x64_setup.exe`
 - Android (optional app; browser-only works too): `Android/掌令 · PALM_0.1.0_android.apk`
 - Offline speech recognition model (optional, for voice input): `Models/掌令 · PALM_0.1.0_asr-model-zh.tar.gz`
+
+### Screenshots (from a live demo instance with sample data)
+
+**Desktop · main console** (terminal session + Chinese confirmation card with verbatim command)
+
+![Desktop console](screenshots/desktop-console.png)
+
+**Desktop · Settings — Voice & translation**
+
+![Settings · voice](screenshots/desktop-settings-voice.png)
+
+**Desktop · Connect phone panel** (QR pairing, keep-connected & phone usage notes)
+
+![Connect phone](screenshots/desktop-connect-phone.png)
+
+**Desktop · global voice floating bar** (non-activating HUD)
+
+![Listening](screenshots/hud-listening.png)
+
+![Delivered](screenshots/hud-delivered.png)
+
+**Phone · home & session confirmation card** (same UI in browser and Android app)
+
+<img src="screenshots/phone-home.png" width="300" alt="Phone home"> <img src="screenshots/phone-session.png" width="300" alt="Phone confirmation card">
 
 ### Install & first run
 
