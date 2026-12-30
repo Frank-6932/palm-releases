@@ -131,8 +131,8 @@
 
 在「开新任务」里选择已关联的条目：
 - **终端类 agent**（Claude Code、Codex、CodeBuddy 等）：按所选位置启动一个受管终端会话；首次出现的「信任此文件夹」等启动询问会以中文确认卡呈现，点「信任此文件夹并继续」即可进入。
-- **桌面 App**（如 WorkBuddy 桌面端、ChatGPT 等，已安装且已关联）：直接打开该桌面 App（不新建终端会话）；窗口出现后会自动出现在「正在运行」里，可继续发话/确认/看一眼。
-- **DeepSeek Harness**：其终端版是一次性任务（需要一句话才会执行）。第一句话留空 → 自动启动它的网页端并打开浏览器（用掌令浏览器扩展接入该页面即可控制）；填写第一句话 → 启动终端版一次性执行该任务。
+- **桌面 App**（如 WorkBuddy 桌面端、ChatGPT、豆包、哪吒等，已安装且已关联）：直接打开该桌面 App；窗口出现后会自动出现在「正在运行」里，可发话/确认/看一眼。前提是「设置 → 桌面 App 控制」里的辅助功能与屏幕录制权限已开启（每次更新/重装后系统可能要求重新授权，开新任务面板会提示）。ChatGPT / Claude 为精确适配；Windsurf、Trae、Qoder、WorkBuddy、哪吒等走通用桌面兜底；豆包为自绘界面，走「截屏 + 键盘」兜底（切换焦点后模拟输入并回车，读不到对话内容，用「看一眼」截图核对）。
+- **DeepSeek Harness**：其终端版是一次性任务，必须在「第一句话」里写明要它做的事才能启动（启动后在掌令的终端会话里可看过程与结果）；它没有交互式终端界面，交互界面是网页端，需要在浏览器中打开并用掌令浏览器扩展接入控制。
 - **WorkBuddy 与 CodeBuddy**：终端版命令是 `codebuddy`（条目名「CodeBuddy（WorkBuddy 终端）」），桌面端 App 是单独条目「WorkBuddy（桌面端）」，两者分开关联、分开显示，避免混淆。
 
 ### 外出远程（手机不在同一 WiFi 时，可选）
@@ -287,8 +287,8 @@ Speech recognition runs fully offline on your computer with the bundled-free ope
 
 In "开新任务 / New task", pick an associated entry:
 - **Terminal agents** (Claude Code, Codex, CodeBuddy, …): starts a managed terminal session in the chosen location. Startup prompts such as "trust this folder" appear as a Chinese confirmation card — tap "信任此文件夹并继续" and PALM moves the cursor to Yes and presses Enter.
-- **Desktop apps** (e.g. WorkBuddy desktop, ChatGPT — installed and associated): opens the app directly (no terminal session); once its window appears it shows up in "Running" and can be controlled (send, confirm, screenshot).
-- **DeepSeek Harness**: its terminal mode is one-shot and needs a first prompt. Leave the first prompt empty → PALM starts its web UI and opens the browser (attach the page with the PALM browser extension to control it); enter a first prompt → runs it as a one-shot terminal task.
+- **Desktop apps** (e.g. WorkBuddy desktop, ChatGPT, Doubao, Nezha — installed and associated): opens the app directly; once its window appears it shows up in "Running" and can be controlled (send, confirm, screenshot). This requires Accessibility and Screen Recording for PALM under Settings → Desktop app control (macOS may ask you to re-grant after an update/reinstall; the New task dialog shows a reminder). ChatGPT / Claude use exact adapters; Windsurf, Trae, Qoder, WorkBuddy, Nezha etc. use the generic desktop fallback; Doubao is a custom-drawn UI and uses a screenshot + keyboard fallback (focus it, simulate typing and Enter; conversation text cannot be read — use "Take a look" screenshot).
+- **DeepSeek Harness**: its terminal mode is one-shot and requires a first prompt to start (the process and result are visible in the PALM terminal session). It has no interactive terminal UI; for the interactive experience, open its web UI in a browser and attach the page with the PALM browser extension.
 - **WorkBuddy vs CodeBuddy**: the terminal CLI is `codebuddy` (entry "CodeBuddy（WorkBuddy 终端）"), while the desktop app is a separate entry "WorkBuddy（桌面端）" — they are associated and listed separately.
 
 ### Remote access when away from home (optional)
