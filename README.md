@@ -22,7 +22,7 @@
 2. **本地直连，零延迟**：核心进程就在你电脑上，手机走局域网/Tailscale 直连，不经任何云端
    - 实测（本机、局域网回环）：文字指令送达 p50 ≈ 5–70 ms；语音识别在本机离线完成（26 MB 中英模型），松手到出稿 1–43 ms；点「同意」到生效 ≈ 0.12 s；模式切换并读屏回显 ≈ 0.37 s
 3. **轻量**：核心可执行文件约 20 MB，空闲常驻内存约 8 MB；无 Electron 大壳；无遥测、无外联
-4. **中文确认卡（原文照登）**：agent 弹权限确认时，手机上是结构化中文卡：谁想做什么、命令/路径/网址原文一字不改用等宽字体照登、影响说明、全中文选项按钮；每个按钮按自己的编号精确点选，点完回读确认弹窗真的消失
+4. **中文确认卡（原文照登）**：agent 弹权限确认时，手机上是结构化中文卡：谁想做什么、命令/路径/网址原文一字不改用等宽字体照登、影响说明、全中文选项按钮；每个按钮按自己的编号精确点选，点完回读确认弹窗真的消失；启动时的「信任此文件夹」询问（Claude Code 与 CodeBuddy 等界面）同样会变成中文确认卡，点「信任此文件夹并继续」会自动把光标移到 Yes 并回车
 5. **安全**
    - 只监听局域网 / Tailscale 私网，绝不暴露公网
    - 6 位配对码一次性配对 + 设备密钥，可查看并吊销每台设备；手机连续 2 小时未使用后配对自动失效，需重新扫码配对
@@ -44,15 +44,6 @@
 | 同意回执（点击 → 生效确认） | 约 120 ms |
 | 模式切换 → 读屏回显 | 约 370 ms |
 | 识别模型（可选下载） | 26 MB 中文流式 int8（离线） |
-
-### 下载
-
-本仓库按平台存放安装包（每个目录附 `.sha256` 校验文件与 `内容说明.txt`），也可在 Releases 页下载同一批附件：
-
-- macOS（Apple Silicon）：`Mac/掌令 · PALM_0.1.0_arm64.dmg`
-- Windows（x64）：`Windows/掌令 · PALM_0.1.0_x64_setup.exe`
-- Android（可选 App，也可不安装用浏览器）：`Android/掌令 · PALM_0.1.0_android.apk`
-- 离线语音识别模型（可选，语音输入用）：`Models/掌令 · PALM_0.1.0_asr-model-zh.tar.gz`
 
 ### 界面预览（真实运行截图 · 演示数据）
 
@@ -77,6 +68,15 @@
 **手机端 · 首页与会话确认卡**（浏览器与安卓 App 为同一套界面）
 
 <img src="screenshots/phone-home.png" width="300" alt="手机首页"> <img src="screenshots/phone-session.png" width="300" alt="手机会话确认卡">
+
+### 下载
+
+本仓库按平台存放安装包（每个目录附 `.sha256` 校验文件与 `内容说明.txt`），也可在 Releases 页下载同一批附件：
+
+- macOS（Apple Silicon）：`Mac/掌令 · PALM_0.1.0_arm64.dmg`
+- Windows（x64）：`Windows/掌令 · PALM_0.1.0_x64_setup.exe`
+- Android（可选 App，也可不安装用浏览器）：`Android/掌令 · PALM_0.1.0_android.apk`
+- 离线语音识别模型（可选，语音输入用）：`Models/掌令 · PALM_0.1.0_asr-model-zh.tar.gz`
 
 ### 安装与首次使用
 
@@ -127,6 +127,14 @@
 5. **应用内检查更新**：打开 App 时自动查询本仓库 Releases 最新版本，发现新版本会提示下载并安装（首次安装更新包需允许「掌令 · PALM」安装未知应用）；也可点击顶部「版本 x.x.x · 检查更新」手动检查。
 6. 未安装 App 的安卓手机无需任何额外操作，按「方式一」用浏览器连接即可。
 
+### 开新任务：终端 agent、桌面 App 与 DeepSeek Harness
+
+在「开新任务」里选择已关联的条目：
+- **终端类 agent**（Claude Code、Codex、CodeBuddy 等）：按所选位置启动一个受管终端会话；首次出现的「信任此文件夹」等启动询问会以中文确认卡呈现，点「信任此文件夹并继续」即可进入。
+- **桌面 App**（如 WorkBuddy 桌面端、ChatGPT 等，已安装且已关联）：直接打开该桌面 App（不新建终端会话）；窗口出现后会自动出现在「正在运行」里，可继续发话/确认/看一眼。
+- **DeepSeek Harness**：其终端版是一次性任务（需要一句话才会执行）。第一句话留空 → 自动启动它的网页端并打开浏览器（用掌令浏览器扩展接入该页面即可控制）；填写第一句话 → 启动终端版一次性执行该任务。
+- **WorkBuddy 与 CodeBuddy**：终端版命令是 `codebuddy`（条目名「CodeBuddy（WorkBuddy 终端）」），桌面端 App 是单独条目「WorkBuddy（桌面端）」，两者分开关联、分开显示，避免混淆。
+
 ### 外出远程（手机不在同一 WiFi 时，可选）
 
 默认不需要任何设置：手机和电脑连同一个 WiFi 扫码即可用。想出门在外（4G / 公司网）也遥控电脑，推荐用 **Tailscale**（个人免费版）：
@@ -176,7 +184,7 @@ No cloud AI in the loop. No remote desktop. Everything stays on your computer.
    - Desktop apps (macOS, three tiers): exact adapters for ChatGPT, Claude and Cursor; a generic desktop fallback for common Electron-style AI apps (Windsurf, Trae, Qoder, Cherry Studio, Chatbox, Kimi, Yuanbao, DeepSeek, Zed, Jan, LM Studio, Cline, …); screenshot + keyboard fallback for custom-drawn UIs such as Doubao.
 2. **Local, zero-latency transport**: core runs on your computer; phone connects directly over LAN/Tailscale. Typed command delivery p50 ≈ 5–70 ms; on-device streaming speech recognition (26 MB model, fully offline), release-to-final 1–43 ms; approve-to-effect ≈ 0.12 s; mode switch with UI read-back ≈ 0.37 s.
 3. **Lightweight**: ~20 MB core binary, ~8 MB idle memory, no Electron shell, no telemetry, zero outbound connections when idle.
-4. **Chinese confirmation cards with verbatim payloads**: permission prompts become structured cards — who wants to do what, commands/paths/URLs shown verbatim in a monospace block, plain-language impact, localized buttons; each option is clicked by its own key and the dialog vanishing is read back.
+4. **Chinese confirmation cards with verbatim payloads**: permission prompts become structured cards — who wants to do what, commands/paths/URLs shown verbatim in a monospace block, plain-language impact, localized buttons; each option is clicked by its own key and the dialog vanishing is read back. Startup "trust this folder" prompts (Claude Code, CodeBuddy, etc.) are also turned into a Chinese card: choosing "信任此文件夹并继续" moves the cursor to Yes and presses Enter for you.
 5. **Security**: listens only on your LAN/Tailscale private network; one-time 6-digit pairing + device keys; revoke devices anytime; phone pairings expire after 2 hours of inactivity (re-pair by QR); only associated agents (ticked under Settings → On-device agents → Manage associations; web sessions by extension pairing or explicit tab attach) appear in Running and can be controlled; local audit log (30 days, exportable); risky permission modes require a 1-second long press.
 6. **Big tasks, ad-hoc work groups, reports**: pull several agents into a temporary group, write one task sheet, and let them relay subtasks by dependency (each gets an isolated git worktree), with timeouts, pause/stop all, retry, and per-agent + overall reports exportable as Markdown / PNG / PDF.
 7. **Voice**: push-to-talk on phone and desktop, plus continuous voice (talk naturally; auto-send after a 3 s pause, adjustable 1–10 s). The desktop app also has a **global voice hotkey** (default Control + Space; Option + Space on macOS, Ctrl + Shift + Space on Windows, or off in Settings) that works from any app or while the window is tucked in the tray: hold to talk and release to send with Accessibility granted (otherwise tap to start, auto-send after a pause, tap again to send now), **Esc cancels**, **double-tap for continuous listening**; a non-activating floating bar (follows the app light/dark theme) shows live transcription, the target session and send latency. Settings offers a "test utterance (transcribe only)" button, Accessibility / microphone status, and local voice commands: stop, continue, approve, reject, next, previous, switch to X, plan mode.
@@ -193,15 +201,6 @@ No cloud AI in the loop. No remote desktop. Everything stays on your computer.
 | Approve → confirmed | ~120 ms |
 | Mode switch → read-back | ~370 ms |
 | Optional speech model | 26 MB int8 streaming (offline) |
-
-### Downloads
-
-Installers are stored per platform in this repository (each folder includes a `.sha256` checksum and a `内容说明.txt` notes file); the same files are also attached to the Releases page:
-
-- macOS (Apple Silicon): `Mac/掌令 · PALM_0.1.0_arm64.dmg`
-- Windows (x64): `Windows/掌令 · PALM_0.1.0_x64_setup.exe`
-- Android (optional app; browser-only works too): `Android/掌令 · PALM_0.1.0_android.apk`
-- Offline speech recognition model (optional, for voice input): `Models/掌令 · PALM_0.1.0_asr-model-zh.tar.gz`
 
 ### Screenshots (from a live demo instance with sample data)
 
@@ -226,6 +225,15 @@ Installers are stored per platform in this repository (each folder includes a `.
 **Phone · home & session confirmation card** (same UI in browser and Android app)
 
 <img src="screenshots/phone-home.png" width="300" alt="Phone home"> <img src="screenshots/phone-session.png" width="300" alt="Phone confirmation card">
+
+### Downloads
+
+Installers are stored per platform in this repository (each folder includes a `.sha256` checksum and a `内容说明.txt` notes file); the same files are also attached to the Releases page:
+
+- macOS (Apple Silicon): `Mac/掌令 · PALM_0.1.0_arm64.dmg`
+- Windows (x64): `Windows/掌令 · PALM_0.1.0_x64_setup.exe`
+- Android (optional app; browser-only works too): `Android/掌令 · PALM_0.1.0_android.apk`
+- Offline speech recognition model (optional, for voice input): `Models/掌令 · PALM_0.1.0_asr-model-zh.tar.gz`
 
 ### Install & first run
 
@@ -274,6 +282,14 @@ Speech recognition runs fully offline on your computer with the bundled-free ope
 2. Extract it into the `models` folder of the PALM data directory: `~/.palm/models/` on macOS, `%USERPROFILE%\.palm\models\` on Windows (after extraction there should be `models/ctc/sherpa-onnx-streaming-zipformer-small-ctc-zh-int8-2025-04-01/`).
 3. Restart PALM; "本机语音识别" under Settings should show ready (已就绪) and voice input works.
 4. Without the model, text commands, confirmation cards and everything else still work.
+
+### New task: terminal agents, desktop apps & DeepSeek Harness
+
+In "开新任务 / New task", pick an associated entry:
+- **Terminal agents** (Claude Code, Codex, CodeBuddy, …): starts a managed terminal session in the chosen location. Startup prompts such as "trust this folder" appear as a Chinese confirmation card — tap "信任此文件夹并继续" and PALM moves the cursor to Yes and presses Enter.
+- **Desktop apps** (e.g. WorkBuddy desktop, ChatGPT — installed and associated): opens the app directly (no terminal session); once its window appears it shows up in "Running" and can be controlled (send, confirm, screenshot).
+- **DeepSeek Harness**: its terminal mode is one-shot and needs a first prompt. Leave the first prompt empty → PALM starts its web UI and opens the browser (attach the page with the PALM browser extension to control it); enter a first prompt → runs it as a one-shot terminal task.
+- **WorkBuddy vs CodeBuddy**: the terminal CLI is `codebuddy` (entry "CodeBuddy（WorkBuddy 终端）"), while the desktop app is a separate entry "WorkBuddy（桌面端）" — they are associated and listed separately.
 
 ### Remote access when away from home (optional)
 
